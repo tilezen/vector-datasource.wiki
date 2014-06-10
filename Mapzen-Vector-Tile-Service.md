@@ -1,0 +1,145 @@
+Mapzen provides a free & open vector tile service for OpenStreetMap base layer data, with worldwide coverage updated daily, available in GeoJSON, TopoJSON, and binary data formats.
+
+Making OpenStreetMap and other open geo data more accessible to developers is central to Mapzen’s mission. We don’t want you to have to struggle with installing PostGIS, building osm2pgsql, or downloading a planet file to start playing with OSM data. 
+
+Vector tiles make real-time rendering possible by sending the underlying OSM geometry and tags directly to the client, whether that’s a browser or a native mobile app. Check out [our work-in-progress WebGL rendering library](http://vector-map.mapzen.com/) for an example.
+
+But we also believe that vector tiles will enable other, yet-to-be-invented types of OpenStreetMap-powered applications. Use this service to experiment with ideas!
+
+Please note: this service is in active development and is subject to change! Questions, feedback, requests? [Let us know](https://github.com/mapzen/vector-datasource/issues).
+
+# Getting Started
+This service is freely available for all developers to use. There is no API key sign-up, just plug in this URL pattern to get started:
+`http://vector.mapzen.com/osm/{layers}/{z}/{x}/{y}.{format}`
+
+Here’s a sample tile in GeoJSON:
+http://vector.mapzen.com/osm/all/16/19293/24641.json
+
+Layers to return can specified as `all`, or as one or more layer names separated by commas, e.g.:
+
+`buildings`: http://vector.mapzen.com/osm/buildings/16/19293/24641.json
+
+`earth,landuse`: http://vector.mapzen.com/osm/earth,landuse/16/19293/24641.json
+
+## Multiple layers in GeoJSON
+When requesting multiple layers in GeoJSON, a dictionary of FeatureCollections will be returned, keyed by layer name, e.g.:
+
+```
+{
+   "earth": {
+      "type":"FeatureCollection",
+      "features": [...],
+      ...
+   },
+   "landuse": {
+      "type":"FeatureCollection",
+      "features": [...],
+      ...
+   }
+}
+```
+
+When requesting a single layer, the response will simply be a single FeatureCollection, without any layer name prefix, e.g.:
+
+```
+{
+   "type":"FeatureCollection",
+   "features": [...],
+   ...
+}
+```
+
+The currently supported binary formats can handle single vs. multiple layers directly.
+
+# Layers
+Data is organized into several layers comprising the elements typically used for base map rendering. This is a simplified view of OSM data for easier consumption, with common tags often condensed into a single field as noted below.
+
+## Water
+Polygons representing oceans, riverbanks and lakes. Derived from a combination of the `waterway`, `natural`, and `landuse` tags. Includes coastline-derived water polygons from [openstreetmapdata.com](http://openstreetmapdata.com) at higher zoom levels, and [Natural Earth](http://naturalearthdata.com) polygons at lower zoom levels.
+
+Layer name: `water`
+
+Properties:
+* `name`
+* `kind`: one of `ocean`, `riverbank`, `water`, `basin`, or `reservoir`
+* `area`: polygon area
+
+## Earth
+Polygons representing landmass. Uses coastline-derived land polygons from [openstreetmapdata.com](http://openstreetmapdata.com).
+
+Layer name: `earth`
+
+Properties:
+* `land`: `base`
+
+## Landuse
+Polygons from OpenStreetMap representing parks, forests, residential, commercial, industrial, cemetery, golf course, university, schools, sports and other areas. Includes OSM data at higher zoom levels, and [Natural Earth](http://naturalearthdata.com) polygons at lower zoom levels.
+
+Layer name: `landuse`
+
+Properties:
+* `name`
+* `kind`: combination of the `landuse`, `leisure`, `natural`, `highway`, and `amenity` OSM tags, or `urban area` and `park or protected land` for Natural Earth areas.
+* `area`: polygon area
+
+## Roads
+OpenStreetMap roads, highways, railways and paths matching the selection found in High Road. Sort them with `sort_key` to correctly represent layered overpasses, bridges and tunnels. Use the `kind` property for a three-part scale-dependent classification of roads into `highway`, `major_road` and `minor_road`.
+
+Layer name: `roads`
+
+Properties:
+* `name`
+* `kind`: one of `highway`, `major_road`, `minor_road`, `rail`, `path`
+* `highway`: the original OSM highway tag value
+* `railway`: the original OSM railway tag value
+* `is_bridge`: `yes` or `no`
+* `is_tunnel`: `yes` or `no`
+* `is_link`: `yes` or `no`
+* `sort_key`: numeric value indicating correct rendering order
+
+## Buildings
+Polygons from OpenStreetMap representing building outlines. Includes the building footprint at lower zoom levels, and individual building:part geometries following the [Simple 3D Buildings](http://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags at higher zoom levels.
+
+Layer name: `buildings`
+
+Properties:
+* `name`
+* `kind`: original value of the OSM `building` or `building:part` tag where it is a value other than `yes` (which is implicit)
+* `height`: OSM building `height` tag (usually meters) where available
+* `min_height`: OSM building `min_height` tag (usually meters) where available
+
+## Points of Interest
+Points of Interest from OpenStreetMap, with per-zoom selections similar to the primary [OSM.org Mapnik stylesheet](https://trac.openstreetmap.org/browser/subversion/applications/rendering/mapnik).
+
+Layer name: `pois`
+
+Properties:
+* `name`
+* `kind`: combination of the `aerialway`, `aeroway`, `amenity`, `barrier`, `highway`, `historic`, `leisure`, `lock`, `man_made`, `natural`, `power`, `railway`, `shop`, `tourism`, and `waterway` tags
+
+## Places
+Combination of OpenStreetMap `place` points, and administrative boundary polygons.
+
+Layer name: `places`
+
+Properties:
+* `name`
+* `kind`: the original value of the OSM `place` tag, or `boundary` for administrative boundaries
+* `admin_level`: the original value of the OSM `admin_level` tag for administrative boundaries
+
+# Formats
+Tiles can be returned in the following formats.
+
+* [GeoJSON](http://geojson.org): use the `.json` extension
+* [TopoJSON](https://github.com/mbostock/topojson): use the `.topojson` extension
+* [Mapbox binary tiles](https://github.com/mapbox/vector-tile-spec): use the `.mapbox` extension
+* [OpenScienceMap binary tiles](https://github.com/opensciencemap/vtm): use the `.vtm` extension
+
+# How it Works
+Vector tiles are served from a [TileStache](http://tilestache.org/) provider that clips geometries to the tile bounding box,  and simplifies them to match the zoom level (to avoid unnecessary complexity at lower zoom levels).
+
+Tiles are currently served form a [fork of TileStache](https://github.com/mapzen/TileStache/tree/integration-1/TileStache/Goodies/VecTiles) that extends the VecTiles provider, using [this configuration](https://github.com/mapzen/vector-datasource). Have a question about whether a specific property is included? Check [the queries](https://github.com/mapzen/vector-datasource/tree/master/queries) behind the tiles.
+
+This is based on the work of [Michal Migurski](http://mike.teczno.com/), and extends his [OSM.US-hosted vector tile service](http://openstreetmap.us/~migurski/vector-datasource/) with additional data and format support.
+
+If you are interested in setting up your own version of this service, you can also try this [Vagrant VM](https://github.com/meetar/vector-map-vm). You may also be interested in our [Metro Extracts](https://mapzen.com/metro-extracts), which provide weekly, city-sized chunks of OSM data in several formats for over 200 cities.
