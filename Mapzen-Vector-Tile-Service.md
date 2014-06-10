@@ -1,4 +1,4 @@
-Mapzen provides a free & open vector tile service for OpenStreetMap base layer data, with worldwide coverage updated daily, available in GeoJSON, TopoJSON, and binary data formats.
+Mapzen provides a free & open vector tile service for OpenStreetMap base layer data, with worldwide coverage updated daily, available in GeoJSON, TopoJSON, and binary data [formats](#formats).
 
 Making OpenStreetMap and other open geo data more accessible to developers is central to Mapzen’s mission. We don’t want you to have to struggle with installing PostGIS, building osm2pgsql, or downloading a planet file to start playing with OSM data. 
 
@@ -10,9 +10,11 @@ Please note: this service is in active development and is subject to change! Que
 
 # Getting Started
 This service is freely available for all developers to use. There is no API key sign-up, just plug in this URL pattern to get started:
+
 `http://vector.mapzen.com/osm/{layers}/{z}/{x}/{y}.{format}`
 
 Here’s a sample tile in GeoJSON:
+
 http://vector.mapzen.com/osm/all/16/19293/24641.json
 
 Layers to return can specified as `all`, or as one or more layer names separated by commas, e.g.:
@@ -127,7 +129,7 @@ Properties:
 * `kind`: the original value of the OSM `place` tag, or `boundary` for administrative boundaries
 * `admin_level`: the original value of the OSM `admin_level` tag for administrative boundaries
 
-# Formats
+# Formats<a href="formats"></a>
 Tiles can be returned in the following formats.
 
 * [GeoJSON](http://geojson.org): use the `.json` extension
