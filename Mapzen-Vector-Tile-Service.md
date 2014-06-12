@@ -132,10 +132,20 @@ Properties:
 # Formats<a href="formats"></a>
 Tiles can be returned in the following formats.
 
-* [GeoJSON](http://geojson.org): use the `.json` extension
-* [TopoJSON](https://github.com/mbostock/topojson): use the `.topojson` extension
-* [Mapbox binary tiles](https://github.com/mapbox/vector-tile-spec): use the `.mapbox` extension
-* [OpenScienceMap binary tiles](https://github.com/opensciencemap/vtm): use the `.vtm` extension
+* [GeoJSON](http://geojson.org)
+   * Easiest to get started with, human readable & compatible with many tools
+   * Use the `.json` extension
+* [TopoJSON](https://github.com/mbostock/topojson)
+   * An optimized form of JSON that saves space by encoding topology, reducing replication of shared geometry
+   * Use the `.topojson` extension
+* [Mapbox-format binary tiles](https://github.com/mapbox/vector-tile-spec)
+   * A compact format using protocol buffers
+   * Used for raster tile rendering in TileMill 2 & vector rendering in Mapbox GL
+   * Use the `.mapbox` extension
+* [OpenScienceMap-format binary tiles](https://github.com/opensciencemap/vtm)
+   * A compact format using protocol buffers
+   * Used in the [OpenScienceMap](http://www.opensciencemap.org/) vector rendering library for Android
+   * Use the `.vtm` extension
 
 # How it Works
 Vector tiles are served from a [TileStache](http://tilestache.org/) provider that clips geometries to the tile bounding box,  and simplifies them to match the zoom level (to avoid unnecessary complexity at lower zoom levels).
