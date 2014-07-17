@@ -13,6 +13,8 @@ This service is freely available for all developers to use. There is no API key 
 
 `http://vector.mapzen.com/osm/{layers}/{z}/{x}/{y}.{format}`
 
+The [OpenStreetMap Wiki](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames) has more information on this url scheme.
+
 Here’s a sample tile in GeoJSON:
 
 http://vector.mapzen.com/osm/all/16/19293/24641.json
