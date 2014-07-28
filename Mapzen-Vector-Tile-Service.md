@@ -156,4 +156,4 @@ Tiles are currently served form a [fork of TileStache](https://github.com/mapzen
 
 This is based on the work of [Michal Migurski](http://mike.teczno.com/), and extends his [OSM.US-hosted vector tile service](http://openstreetmap.us/~migurski/vector-datasource/) with additional data and format support.
 
-If you are interested in setting up your own version of this service, you can also try this [Vagrant VM](https://github.com/meetar/vector-map-vm). You may also be interested in our [Metro Extracts](https://mapzen.com/metro-extracts), which provide weekly, city-sized chunks of OSM data in several formats for over 200 cities.
+If you are interested in setting up your own version of this service, you can also try this [Vagrant VM](https://github.com/meetar/tangram-vm). You may also be interested in our [Metro Extracts](https://mapzen.com/metro-extracts), which provide weekly, city-sized chunks of OSM data in several formats for over 200 cities.
