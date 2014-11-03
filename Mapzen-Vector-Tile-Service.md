@@ -152,7 +152,7 @@ Tiles can be returned in the following formats.
 # How it Works
 Vector tiles are served from a [TileStache](http://tilestache.org/) provider that clips geometries to the tile bounding box,  and simplifies them to match the zoom level (to avoid unnecessary complexity at lower zoom levels).
 
-Tiles are currently served form a [fork of TileStache](https://github.com/mapzen/TileStache/tree/integration-1/TileStache/Goodies/VecTiles) that extends the VecTiles provider, using [this configuration](https://github.com/mapzen/vector-datasource). Have a question about whether a specific property is included? Check [the queries](https://github.com/mapzen/vector-datasource/tree/master/queries) behind the tiles.
+Tiles are currently served from a [fork of TileStache](https://github.com/mapzen/TileStache/tree/integration-1/TileStache/Goodies/VecTiles) that extends the VecTiles provider, using [this configuration](https://github.com/mapzen/vector-datasource). Have a question about whether a specific property is included? Check [the queries](https://github.com/mapzen/vector-datasource/tree/master/queries) behind the tiles.
 
 This is based on the work of [Michal Migurski](http://mike.teczno.com/), and extends his [OSM.US-hosted vector tile service](http://openstreetmap.us/~migurski/vector-datasource/) with additional data and format support.
 
