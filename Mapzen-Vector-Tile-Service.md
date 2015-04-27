@@ -65,8 +65,9 @@ Layer name: `water`
 
 Properties:
 * `name`
-* `kind`: one of `ocean`, `riverbank`, `water`, `basin`, or `reservoir`
+* `kind`: one of `ocean`, `riverbank`, `dock`, `water`, `basin`, `reservoir`, `lake`, `playa`, `canal`, `dam`, `ditch`, `drain`, `river`, `stream`
 * `area`: polygon area
+* `source`: one of `naturalearthdata.com`, `openstreetmapdata.com`, `openstreetmap.org`
 
 ## Earth
 Polygons representing landmass. Uses coastline-derived land polygons from [openstreetmapdata.com](http://openstreetmapdata.com).
@@ -83,11 +84,11 @@ Layer name: `landuse`
 
 Properties:
 * `name`
-* `kind`: combination of the `landuse`, `leisure`, `natural`, `highway`, and `amenity` OSM tags, or `urban area` and `park or protected land` for Natural Earth areas.
+* `kind`: combination of the `landuse`, `leisure`, `natural`, `highway`, `aeroway`, and `amenity` OSM tags, or `urban area` and `park or protected land` for Natural Earth areas.
 * `area`: polygon area
 
 ## Roads
-OpenStreetMap roads, highways, railways and paths matching the selection found in High Road. Sort them with `sort_key` to correctly represent layered overpasses, bridges and tunnels. Use the `kind` property for a three-part scale-dependent classification of roads into `highway`, `major_road` and `minor_road`.
+OpenStreetMap roads, highways, railways and paths matching the selection found in High Road. Sort them with `sort_key` to correctly represent layered overpasses, bridges and tunnels. Use the `kind` property for a classification of roads into `highway`, `major_road`, `minor_road`, `path`, `rail`
 
 Layer name: `roads`
 
@@ -109,8 +110,16 @@ Layer name: `buildings`
 Properties:
 * `name`
 * `kind`: original value of the OSM `building` or `building:part` tag where it is a value other than `yes` (which is implicit)
-* `height`: OSM building `height` tag (usually meters) where available
-* `min_height`: OSM building `min_height` tag (usually meters) where available
+* `height`: OSM building `height` tag (meters) where available, estimated from `building:levels` if present
+* `min_height`: OSM building `min_height` tag (meters) where available, estimated from `building:min_levels` if present
+* `addr_housenumber`: OSM `addr:housenumber` tag
+* `addr_street`: OSM `addr:street` tag
+* `roof_color`: OSM `roof:color` tag
+* `roof_material`: OSM `roof:material` tag
+* `roof_shape`: OSM `roof:shape` tag
+* `roof_height`: OSM `roof:height` tag
+* `roof_orientation`: OSM `roof:orientation` tag
+
 
 ## Points of Interest
 Points of Interest from OpenStreetMap, with per-zoom selections similar to the primary [OSM.org Mapnik stylesheet](https://trac.openstreetmap.org/browser/subversion/applications/rendering/mapnik).
