@@ -87,6 +87,10 @@ Properties:
 * `kind`: combination of the `landuse`, `leisure`, `natural`, `highway`, `aeroway`, and `amenity` OSM tags, or `urban area` and `park or protected land` for Natural Earth areas.
 * `area`: polygon area
 
+The possible kind values can be:
+
+`allotments`, `apron`, `cemetery`, `cinema`, `college`, `commercial`, `common`, `farm`, `farmland`, `farmyard`, `footway`, `forest`, `fuel`, `garden`, `glacier`, `golf_course`, `grass`, `hospital`, `industrial`, `land`, `library`, `meadow`, `nature_reserve`, `park`, `parking`, `pedestrian`, `pitch`, `place_of_worship`, `playground`, `quarry`, `railway`, `recreation_ground`, `residential`, `retail`, `runway`, `school`, `scrub`, `sports_centre`, `stadium`, `taxiway`, `theatre`, `university`, `village_green`, `wetland`, `wood`, `urban area`, `park or protected land`
+
 ## Roads
 OpenStreetMap roads, highways, railways and paths matching the selection found in High Road. Sort them with `sort_key` to correctly represent layered overpasses, bridges and tunnels. Use the `kind` property for a classification of roads into `highway`, `major_road`, `minor_road`, `path`, `rail`
 
