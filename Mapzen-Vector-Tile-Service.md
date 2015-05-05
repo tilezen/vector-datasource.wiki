@@ -91,6 +91,22 @@ The possible kind values can be:
 
 `allotments`, `apron`, `cemetery`, `cinema`, `college`, `commercial`, `common`, `farm`, `farmland`, `farmyard`, `footway`, `forest`, `fuel`, `garden`, `glacier`, `golf_course`, `grass`, `hospital`, `industrial`, `land`, `library`, `meadow`, `nature_reserve`, `park`, `parking`, `pedestrian`, `pitch`, `place_of_worship`, `playground`, `quarry`, `railway`, `recreation_ground`, `residential`, `retail`, `runway`, `school`, `scrub`, `sports_centre`, `stadium`, `taxiway`, `theatre`, `university`, `village_green`, `wetland`, `wood`, `urban area`, `park or protected land`
 
+## Landuse labels
+Polygons from OpenStreetMap representing parks, forests, residential, commercial, industrial, cemetery, golf course, university, schools, sports and other areas. Includes OSM data at higher zoom levels, and [Natural Earth](http://naturalearthdata.com) polygons at lower zoom levels.
+
+Layer name: `landuse_labels`
+
+Properties:
+* `name`
+* `kind`: combination of the `landuse`, `leisure`, `natural`, `highway`, `aeroway`, and `amenity` OSM tags, or `urban area` and `park or protected land` for Natural Earth areas.
+* `area`: polygon area
+
+The possible kind values can be:
+
+`allotments`, `apron`, `cemetery`, `cinema`, `college`, `commercial`, `common`, `farm`, `farmland`, `farmyard`, `footway`, `forest`, `fuel`, `garden`, `glacier`, `golf_course`, `grass`, `hospital`, `industrial`, `land`, `library`, `meadow`, `nature_reserve`, `park`, `parking`, `pedestrian`, `pitch`, `place_of_worship`, `playground`, `quarry`, `railway`, `recreation_ground`, `residential`, `retail`, `runway`, `school`, `scrub`, `sports_centre`, `stadium`, `taxiway`, `theatre`, `university`, `village_green`, `wetland`, `wood`, `urban area`, `park or protected land`
+
+The geometry in this layer will be a point, and is meant to be used for labels.
+
 ## Roads
 OpenStreetMap roads, highways, railways and paths matching the selection found in High Road. Sort them with `sort_key` to correctly represent layered overpasses, bridges and tunnels. Use the `kind` property for a classification of roads into `highway`, `major_road`, `minor_road`, `path`, `rail`
 
@@ -135,7 +151,7 @@ Properties:
 * `kind`: combination of the `aerialway`, `aeroway`, `amenity`, `barrier`, `highway`, `historic`, `leisure`, `lock`, `man_made`, `natural`, `power`, `railway`, `shop`, `tourism`, and `waterway` tags
 
 ## Places
-Combination of OpenStreetMap `place` points, and administrative boundary polygons.
+Combination of OpenStreetMap `place` points, natural earth populated places, and administrative boundary polygons.
 
 Layer name: `places`
 
@@ -143,6 +159,9 @@ Properties:
 * `name`
 * `kind`: the original value of the OSM `place` tag, or `boundary` for administrative boundaries
 * `admin_level`: the original value of the OSM `admin_level` tag for administrative boundaries
+* `scalerank`: scalerank value from natural earth populated places dataset
+* `labelrank`: labelrank value from natural earth populated places dataset
+* `population`: population value from natural earth populated places dataset
 
 # Formats<a href="formats"></a>
 Tiles can be returned in the following formats.
