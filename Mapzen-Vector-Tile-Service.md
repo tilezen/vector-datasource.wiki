@@ -175,7 +175,7 @@ Tiles can be returned in the following formats.
 * [Mapbox-format binary tiles](https://github.com/mapbox/vector-tile-spec)
    * A compact format using protocol buffers
    * Used for raster tile rendering in TileMill 2 & vector rendering in Mapbox GL
-   * Use the `.mapbox` extension
+   * Use the `.mvt` extension
 * [OpenScienceMap-format binary tiles](https://github.com/opensciencemap/vtm)
    * A compact format using protocol buffers
    * Used in the [OpenScienceMap](http://www.opensciencemap.org/) vector rendering library for Android
