@@ -9,21 +9,35 @@ But we also believe that vector tiles will enable other, yet-to-be-invented type
 Please note: this service is in active development and is subject to change! Questions, feedback, requests? [Let us know](https://github.com/mapzen/vector-datasource/issues).
 
 # Getting Started
-This service is freely available for all developers to use. There is no API key sign-up, just plug in this URL pattern to get started:
+This service is freely available for all developers to use.
 
-`http://vector.mapzen.com/osm/{layers}/{z}/{x}/{y}.{format}`
+## API Key sign-up
+
+First, you'll need to sign up for an account. You'll need a github account to continue, and Mapzen will read your email address from your github profile.
+
+1. Navigate to https://mapzen.com/developers
+1. Click on `continue with github`.
+1. Click through to create your account.
+1. Click on the `new key` button.
+1. Name your project.
+
+## Using the service
+
+Now, just plug that api key into this URL pattern to get started:
+
+`http://vector.mapzen.com/osm/{layers}/{z}/{x}/{y}.{format}?api_key{api_key}`
 
 The [OpenStreetMap Wiki](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames) has more information on this url scheme.
 
 Here’s a sample tile in GeoJSON:
 
-http://vector.mapzen.com/osm/all/16/19293/24641.json
+http://vector.mapzen.com/osm/all/16/19293/24641.json?api_key={api_key}
 
 Layers to return can specified as `all`, or as one or more layer names separated by commas, e.g.:
 
-`buildings`: http://vector.mapzen.com/osm/buildings/16/19293/24641.json
+`buildings`: http://vector.mapzen.com/osm/buildings/16/19293/24641.json?api_key={api_key}
 
-`earth,landuse`: http://vector.mapzen.com/osm/earth,landuse/16/19293/24641.json
+`earth,landuse`: http://vector.mapzen.com/osm/earth,landuse/16/19293/24641.json?api_key={api_key}
 
 ## Multiple layers in GeoJSON
 When requesting multiple layers in GeoJSON, a dictionary of FeatureCollections will be returned, keyed by layer name, e.g.:
