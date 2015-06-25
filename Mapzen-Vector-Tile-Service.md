@@ -40,13 +40,13 @@ You can find a more detailed description [here](http://wiki.openstreetmap.org/wi
 sudo -i -u postgres
 
 # create new database
-createdb gis
+createdb osm
 
 # create extensions
-psql -d gis -c 'CREATE EXTENSION postgis; CREATE EXTENSION hstore;'
+psql -d osm -c 'CREATE EXTENSION postgis; CREATE EXTENSION hstore;'
 
 # check the results
-psql -d gis
+psql -d osm
 \conninfo
 
 # logout from db
@@ -76,7 +76,7 @@ wget http://download.geofabrik.de/europe/austria-latest.osm.pbf
 #### Add data to the database
 Start osm2pgsql in your data folder. Before you start the osm2pgsql script you might need to check your postgresql user rights (pg_hba.conf) 
 ```shell
-osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S osm2pgsql.style.txt -d gis -k austria-latest.osm.pbf 
+osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S osm2pgsql.style.txt -d osm -k austria-latest.osm.pbf 
 ```
 
 
@@ -106,6 +106,16 @@ export PGPASSWORD=password
 PGOPTS="-d database -h host -U user"
 
 ```
+
+In practice this will probably amount to
+```shell
+# database options
+export PGPASSWORD=
+PGOPTS="-d osm -h host -U osm"
+
+```
+
+
 then run the *gist.sh* script:
 ```shell
 # make sript executable
