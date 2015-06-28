@@ -90,7 +90,13 @@ osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S vector
 
 Unzip all vector-datasource/data.*.zip. Then load into database and index them:
 ```shell
+# Go to data directory
+cd vector-datasource/data
+# Unzip all zip
+ls *.zip | xargs -n1 unzip
+# Load data
 ./shp2pgsql.sh | psql -d osm -h localhost -U postgres
+# Fix and index
 ./perform-sql-updates.sh -d osm -h localhost -U postgres
 ```
 
