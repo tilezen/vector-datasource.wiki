@@ -90,8 +90,8 @@ osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S vector
 
 Unzip all vector-datasource/data.*.zip. Then load into database and index them:
 ```shell
-./shp2pgsql.sh | psql -d osm -h hostname -U username
-./perform-sql-updates.sh -d osm -h hostname -U username
+./shp2pgsql.sh | psql -d osm -h localhost -U postgres
+./perform-sql-updates.sh -d osm -h localhost -U postgres
 ```
 
 ### 3. CREATE VECTOR TILES
