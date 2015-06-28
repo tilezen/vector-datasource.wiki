@@ -148,6 +148,8 @@ cd TileStache/
 sudo python setup.py install
 # install the demo python web server Werkzeug
 sudo apt-get install python-werkzeug
+# install the demo slipy map JS lib ModestMaps
+sudo apt-get install python-modestmaps
 # start server with mapzen .cfg file
 ./scripts/tilestache-server.py -c ../vector-datasource/tilestache.cfg
 
