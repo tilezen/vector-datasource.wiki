@@ -50,8 +50,8 @@ git clone https://github.com/mapzen/vector-datasource.git
 # switch to user postgres
 sudo -i -u postgres
 
-# create new database
-createdb osm
+# create new database, ensure UTF8
+createdb -E UTF8 -T template0 osm
 
 # create extensions
 psql -d osm -c 'CREATE EXTENSION postgis; CREATE EXTENSION hstore;'
