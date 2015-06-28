@@ -108,7 +108,7 @@ ls *.zip | xargs -n1 unzip
 git clone https://github.com/mapzen/TileStache.git
 
 # Check out to integration-1 fork for serving .mvt vectortiles (mapbox)
-
+cd TileStache
 git fetch --all
 git checkout integration-1
 ```
