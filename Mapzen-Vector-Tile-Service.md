@@ -23,7 +23,13 @@ The installation is performed in three steps.
 
 ![Imgur](http://i.imgur.com/mNADpl1.png)
 
-### 1. Loading data (Make ready for using vector tiles)
+### 1. Install
+
+#### **Download** mapzen/vector-datasource:
+
+```shell
+git clone https://github.com/mapzen/vector-datasource.git
+```
 
 #### Install postgres
 
@@ -62,6 +68,8 @@ exit
 sudo apt-get install osm2pgsql
 ```
 
+### 2. Loading data (Make ready for using vector tiles)
+
 #### Download data
 
 Here we use data from [geofabrik](http://download.geofabrik.de/), but you can use other *.pbf files.
@@ -76,17 +84,7 @@ wget http://download.geofabrik.de/europe/austria-latest.osm.pbf
 #### Add data to the database
 Start osm2pgsql in your data folder. Before you start the osm2pgsql script you might need to check your postgresql user rights (pg_hba.conf) 
 ```shell
-osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S osm2pgsql.style.txt -d osm -k austria-latest.osm.pbf 
-```
-
-
-
-### 2. PREPARE DATA
-
-#### **Download** mapzen/vector-datasource:
-
-```shell
-git clone https://github.com/mapzen/vector-datasource.git
+osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf 
 ```
 
 #### **Prepare Database**
