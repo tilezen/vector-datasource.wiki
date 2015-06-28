@@ -91,37 +91,10 @@ git clone https://github.com/mapzen/vector-datasource.git
 
 #### **Prepare Database**
 
-Download the file at [https://gist.github.com/rmarianski/491e50f3dd7159ebdf23](https://gist.githubusercontent.com/rmarianski/491e50f3dd7159ebdf23/raw/c40439e9f5761d4f5ad0846a334a49ff1d6024a2/gistfile1.txt) and drop it in the *../vector-datasource/data/* folder as *gist.sh*, or just type...
-
+Unzip all vector-datasource/data.*.zip. Then load into database and index them:
 ```shell
-# change to folder
-cd vector-datasource/data
-# download file
-wget -O gist.sh https://gist.githubusercontent.com/rmarianski/491e50f3dd7159ebdf23/raw/c40439e9f5761d4f5ad0846a334a49ff1d6024a2/gistfile1.txt
-```
-Open the file *gist.sh*  and change database options [accordingly](https://gist.github.com/rmarianski)  (leave out *-h host* when using a local machine):
-```shell
-# database options
-export PGPASSWORD=password
-PGOPTS="-d database -h host -U user"
-
-```
-
-In practice this will probably amount to
-```shell
-# database options
-export PGPASSWORD=
-PGOPTS="-d osm -h host -U osm"
-
-```
-
-
-then run the *gist.sh* script:
-```shell
-# make sript executable
-chmod +x gist.sh
-# execute the script
-./gist.sh
+./shp2pgsql.sh | psql -d osm -h hostname -U username
+./perform-sql-updates.sh -d osm -h hostname -U username
 ```
 
 ### 3. CREATE VECTOR TILES
