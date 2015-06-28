@@ -177,4 +177,5 @@ sudo python setup.py install
 
 # test your configurations
 http://localhost:8080/buildings/16/19293/24641.json
+http://localhost:8080/buildings/16/19293/24641.mvt
 ```
