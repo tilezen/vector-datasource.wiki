@@ -25,19 +25,22 @@ The installation is performed in three steps.
 
 ### 1. Install
 
+#### Install dependencies
+
+```shell
+# install postgres
+sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
+# install osm2pgsql
+sudo apt-get install osm2pgsql
+```
+
+You can find a more detailed description [here](http://wiki.openstreetmap.org/wiki/PostGIS/Installation#Ubuntu_14.04_LTS).
+
 #### **Download** mapzen/vector-datasource:
 
 ```shell
 git clone https://github.com/mapzen/vector-datasource.git
 ```
-
-#### Install postgres
-
-```shell
-sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
-```
-
-You can find a more detailed description [here](http://wiki.openstreetmap.org/wiki/PostGIS/Installation#Ubuntu_14.04_LTS).
 
 #### Create database and extensions
 
@@ -60,12 +63,6 @@ psql -d osm
 
 # logout user postgres
 exit
-```
-
-#### Install osm2pgsql
-
-```shell
-sudo apt-get install osm2pgsql
 ```
 
 ### 2. Loading data (Make ready for using vector tiles)
