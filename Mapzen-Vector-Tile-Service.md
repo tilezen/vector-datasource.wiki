@@ -173,7 +173,7 @@ cd TileStache/
 # install TileStache
 sudo python setup.py install
 # start server with mapzen .cfg file
-./scripts/tilestache-server.py -c path/to/mapzen-vector-datasource/tilestache.cfg
+./scripts/tilestache-server.py -c ../vector-datasource/tilestache.cfg
 
 # test your configurations
 http://localhost:8080/buildings/16/19293/24641.json
