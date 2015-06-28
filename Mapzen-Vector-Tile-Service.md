@@ -131,7 +131,7 @@ chmod +x gist.sh
 ```shell
 git clone https://github.com/mapzen/TileStache.git
 
-# Check out to integration-1 fork for serving .mapbox vectortiles
+# Check out to integration-1 fork for serving .mvt vectortiles (mapbox)
 
 git fetch --all
 git checkout integration-1
