@@ -128,6 +128,7 @@ sudo apt-get install build-essential autoconf libtool pkg-config python-opengl p
 sudo pip install pillow
 
 # install mapnik
+sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:mapnik/nightly-2.3
 sudo apt-get update
 sudo apt-get install -y libmapnik mapnik-utils python-mapnik
