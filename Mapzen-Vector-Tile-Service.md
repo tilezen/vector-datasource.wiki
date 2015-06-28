@@ -176,5 +176,5 @@ sudo python setup.py install
 ./scripts/tilestache-server.py -c path/to/mapzen-vector-datasource/tilestache.cfg
 
 # test your configurations
-http://localhost:8080/osm/buildings/16/19293/24641.json
+http://localhost:8080/buildings/16/19293/24641.json
 ```
