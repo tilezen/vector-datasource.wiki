@@ -28,6 +28,8 @@ The installation is performed in three steps.
 #### Install dependencies
 
 ```shell
+# install mics tools
+sudo apt-get install git
 # install postgres
 sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
 # install osm2pgsql
