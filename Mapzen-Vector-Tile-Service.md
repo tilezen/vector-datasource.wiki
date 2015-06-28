@@ -120,10 +120,7 @@ Follow the instructions at [https://github.com/TileStache/TileStache](https://gi
 or do
 ```shell
 # install pip
-curl -O -L https://raw.github.com/pypa/pip/master/contrib/get-pip.py
-sudo python get-pip.py
-rm get-pip.py
-
+sudo apt-get install python-pip
 # install other build dependecies (check if you need all of them)
 sudo apt-get install build-essential autoconf libtool pkg-config python-opengl python-imaging python-pyrex python-pyside.qtopengl idle-python2.7 qt4-dev-tools qt4-designer libqtgui4 libqtcore4 libqt4-xml libqt4-test libqt4-script libqt4-network libqt4-dbus python-qt4 python-qt4-gl libgle3 python-dev zlib1g-dev libjpeg-dev python-psycopg2
 
