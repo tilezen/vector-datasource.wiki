@@ -146,6 +146,8 @@ sudo pip install mapbox_vector_tile
 cd TileStache/
 # install TileStache
 sudo python setup.py install
+# install the demo python web server Werkzeug
+sudo apt-get install python-werkzeug
 # start server with mapzen .cfg file
 ./scripts/tilestache-server.py -c ../vector-datasource/tilestache.cfg
 
