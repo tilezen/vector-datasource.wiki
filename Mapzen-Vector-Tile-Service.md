@@ -159,3 +159,6 @@ http://localhost:8080/buildings/16/19293/24641.mvt
 ```
 
 Check database configuration in vector-datasource/tilestache.cfg if needed, look at each "dbinfo".
+
+Serving Tiles
+-------------
