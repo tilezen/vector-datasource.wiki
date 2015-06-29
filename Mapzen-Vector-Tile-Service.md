@@ -160,5 +160,6 @@ http://localhost:8080/buildings/16/19293/24641.mvt
 
 Check database configuration in vector-datasource/tilestache.cfg if needed, look at each "dbinfo".
 
-Serving Tiles
--------------
+### 4. SERVING TILES
+
+To configure TileStache to serve not only dynamic vector tiles but also your static pages, please look for TileStache documentation on how to do so: http://tilestache.org/doc/
