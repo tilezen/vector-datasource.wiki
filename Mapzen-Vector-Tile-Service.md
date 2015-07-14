@@ -90,13 +90,10 @@ osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S vector
 
 Unzip all vector-datasource/data.*.zip. Then load into database and index them:
 ```shell
-# Load external data
-wget -O add-external-data.sh https://gist.githubusercontent.com/leblowl/a7017d8f6b682df6fe5f/raw/7cd1b7c38431424dc59c8da8545f3b28afa0e982/add-external-data.sh
-chmod +x add-external-data.sh
-./add-external-data.sh -U postgres -d osm
-
 # Go to data directory
 cd vector-datasource/data
+# Load external data
+./add-external-data.sh -U postgres -d osm
 # Unzip all zip
 ls *.zip | xargs -n1 unzip
 # Load data
