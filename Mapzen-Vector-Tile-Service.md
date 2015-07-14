@@ -90,45 +90,18 @@ osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S vector
 
 Unzip all vector-datasource/data.*.zip. Then load into database and index them:
 ```shell
+# Load external data
+wget -O gist.sh https://gist.githubusercontent.com/leblowl/a7017d8f6b682df6fe5f/raw/7cd1b7c38431424dc59c8da8545f3b28afa0e982/add-external-data.sh
+./add-external-data.sh -U postgres -d osm
+
 # Go to data directory
 cd vector-datasource/data
 # Unzip all zip
 ls *.zip | xargs -n1 unzip
 # Load data
-./shp2pgsql.sh | psql -d osm -h localhost -U postgres
+./shp2pgsql.sh | psql -U postgres -d osm
 # Fix and index
-./perform-sql-updates.sh -d osm -h localhost -U postgres
-```
-
-#### **Add External Data**
-Download the file at [https://gist.github.com/rmarianski/491e50f3dd7159ebdf23](https://gist.githubusercontent.com/rmarianski/491e50f3dd7159ebdf23/raw/c40439e9f5761d4f5ad0846a334a49ff1d6024a2/gistfile1.txt) and drop it in the *../vector-datasource/data/* folder as *gist.sh*, or just type...
-
-```shell
-# change to folder
-cd vector-datasource/data
-# download file
-wget -O gist.sh https://gist.githubusercontent.com/rmarianski/491e50f3dd7159ebdf23/raw/c40439e9f5761d4f5ad0846a334a49ff1d6024a2/gistfile1.txt
-```
-Open the file *gist.sh*  and change database options [accordingly](https://gist.github.com/rmarianski)  (leave out *-h host* when using a local machine):
-```shell
-# database options
-export PGPASSWORD=password
-PGOPTS="-d database -h host -U user"
-```
-
-In practice this will probably amount to
-```shell
-# database options
-export PGPASSWORD=
-PGOPTS="-d osm -h host -U osm"
-```
-
-then run the *gist.sh* script:
-```shell
-# make sript executable
-chmod +x gist.sh
-# execute the script
-./gist.sh
+./perform-sql-updates.sh -U postgres -d osm
 ```
 
 ### 3. CREATE VECTOR TILES
