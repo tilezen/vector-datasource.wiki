@@ -138,6 +138,8 @@ sudo apt-get install -y libmapnik mapnik-utils python-mapnik
 sudo pip install shapely
 sudo pip install protobuf
 sudo pip install mapbox_vector_tile
+# (adding as I had an error when starting the server: TileStache.Core.KnownUnknown: Tried to import TileStache.Goodies.VecTiles.transform.tags_create_dict, but: No module named StreetNames)
+sudo pip install StreetNames
 
 ```
 
