@@ -83,12 +83,12 @@ wget http://download.geofabrik.de/europe/austria-latest.osm.pbf
 #### Add data to the database
 Start osm2pgsql in your data folder. Before you start the osm2pgsql script you might need to check your postgresql user rights (pg_hba.conf) 
 ```shell
-osm2pgsql --hstore --create --cache-strategy sparse -C 750 -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf -l -H localhost -W
+osm2pgsql --hstore --create -C 750 -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf -l -H localhost -W
 ```
 
 If the above command failed, you can try the following, which will take more time:
 ```shell
-osm2pgsql --hstore --create -s -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf -l -H localhost -W
+osm2pgsql --hstore --create --slim -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf -l -H localhost -W
 ```
 #### **Prepare Database**
 
