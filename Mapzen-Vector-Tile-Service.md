@@ -5,174 +5,137 @@ See info about the hosted version of this service here:
 
 [Mapzen Vector Tile Service](https://github.com/mapzen/vector-datasource)
 
-Installation
-------------
+Installation Guide
+------------------
 
-Requirements:
-
-* [TileStache](http://tilestache.org)
-* [PostGIS](http://postgis.net)
-* An OpenStreetMap database created by [osm2pgsql](http://wiki.openstreetmap.org/wiki/Osm2pgsql)
-
-------------
-
-#Installation Guide
 (tested under Ubuntu 14.04)
-
-The installation is performed in three steps.
-
-![Imgur](http://i.imgur.com/mNADpl1.png)
 
 ### 1. Install
 
 #### Install dependencies
 
 ```shell
-# install mics tools
+# install misc tools
 sudo apt-get install git
-# install postgres
+# install postgres / postgis
 sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
 # install osm2pgsql
 sudo apt-get install osm2pgsql
 ```
 
-You can find a more detailed description [here](http://wiki.openstreetmap.org/wiki/PostGIS/Installation#Ubuntu_14.04_LTS).
+### 2. Load data
 
-#### **Download** mapzen/vector-datasource:
+#### Download mapzen/vector-datasource:
 
 ```shell
 git clone https://github.com/mapzen/vector-datasource.git
 ```
 
-#### Create database and extensions
+This repo contains the supplementary data to load and the queries that are issued to the database for each layer.
+
+#### Set up database
+
+First, create the database. We use the database name 'osm' here, but you can use any, eg 'gis'.
 
 ```shell
-# switch to user postgres
-sudo -i -u postgres
-
-# create new database, ensure UTF8
-createdb -E UTF8 -T template0 osm
-
-# create extensions
+createdb osm
 psql -d osm -c 'CREATE EXTENSION postgis; CREATE EXTENSION hstore;'
-
-# check the results
-psql -d osm
-\conninfo
-
-# logout from db
-\q
-
-# logout user postgres
-exit
 ```
 
-### 2. Loading data (Make ready for using vector tiles)
-
-#### Download data
-
-Here we use data from [geofabrik](http://download.geofabrik.de/), but you can use other *.pbf files.
+Next, download the osm source data. You can use any pbf, but we use a Mapzen metro extract here to get started.
 
 ```shell
-# switch to new data path
-cd /path/to/your/osm/data
-# download data
-wget http://download.geofabrik.de/europe/austria-latest.osm.pbf
+wget https://s3.amazonaws.com/metro-extracts.mapzen.com/new-york_new-york.osm.pbf
 ```
 
-#### Add data to the database
-Start osm2pgsql in your data folder. Before you start the osm2pgsql script you might need to check your postgresql user rights (pg_hba.conf) 
+#### Load pbf data
+
 ```shell
-osm2pgsql --hstore --create -C 750 -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf -H localhost -W
+osm2pgsql -s -C 1024 -S vector-datasource/osm2pgsql.style -k path/to/pbf -d osm -H localhost
 ```
 
-If the above command failed, you can try the following, which will take more time:
-```shell
-osm2pgsql --hstore --create --slim -U postgres -S vector-datasource/osm2pgsql.style -d osm -k austria-latest.osm.pbf -H localhost -W
-```
-#### **Prepare Database**
+You may also need to pass in other options, like -U or -W, to ensure that you connect to the database with a user that has the appropriate permissions. For more details, visit the [osm2pgsql wiki page](http://wiki.openstreetmap.org/wiki/Osm2pgsql) and the postgresql docs for [creating a user](http://www.postgresql.org/docs/current/static/sql-createuser.html). You may need to check your connection permissions too, which can be found in the [pg_hba.conf](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html) file.
 
-Unzip all vector-datasource/data.*.zip. Then load into database and index them:
+#### Load additional data and update database
+
+Unzip all vector-datasource/data.*.zip. Then load into the database and run the appropriate scripts.
+
 ```shell
 # Go to data directory
 cd vector-datasource/data
 # Load external data
-./add-external-data.sh -U postgres -d osm
+./add-external-data.sh -d osm
 # Unzip all zip
 ls *.zip | xargs -n1 unzip
-# Load data
-./shp2pgsql.sh | psql -U postgres -d osm
-# Fix and index
-./perform-sql-updates.sh -U postgres -d osm
+# Load data from zips
+./shp2pgsql.sh | psql -d osm
+# Add indexes and any required database updates
+./perform-sql-updates.sh -d osm
 ```
 
-### 3. CREATE VECTOR TILES
-
-#### Download TileStache
+Note that you may have to pass in a username/password to these scripts for them to connect to the database. Anywhere `-d osm` is specified, you may need to also pass in `-U <username>` and perhaps set a password too. For example, if my username is "foo" and my password is "bar", here's what I would do:
 
 ```shell
-git clone https://github.com/mapzen/TileStache.git
-
-# Check out to integration-1 fork for serving .mvt vectortiles (mapbox)
-cd TileStache
-git fetch --all
-git checkout integration-1
+export PGPASSWORD=bar
+./add-external-data.sh -d osm -U foo
+./shp2pgsql.sh | psql -d osm -U foo
+./perform-sql-updates.sh -d osm -U foo
 ```
-You can find TileStache at [https://github.com/mapzen/TileStache/](https://github.com/mapzen/TileStache/)
+
+### 3. Serve vector tiles
 
 #### Install dependencies
 
-Follow the instructions at [https://github.com/TileStache/TileStache](https://github.com/TileStache/TileStache)
-or do
 ```shell
-# install pip
-sudo apt-get install python-pip
-# install other build dependecies (check if you need all of them)
-sudo apt-get install build-essential autoconf libtool pkg-config python-opengl python-imaging python-pyrex python-pyside.qtopengl idle-python2.7 qt4-dev-tools qt4-designer libqtgui4 libqtcore4 libqt4-xml libqt4-test libqt4-script libqt4-network libqt4-dbus python-qt4 python-qt4-gl libgle3 python-dev zlib1g-dev libjpeg-dev python-psycopg2
-
-# install pillow (better alternative to PIL)
-sudo pip install pillow
-
-# install mapnik
-sudo apt-get install software-properties-common
-sudo add-apt-repository ppa:mapnik/nightly-2.3
-sudo apt-get update
-sudo apt-get install -y libmapnik mapnik-utils python-mapnik
-
-sudo pip install shapely
-sudo pip install protobuf
-sudo pip install mapbox_vector_tile
-# (Added as I had an error when starting the server: TileStache.Core.KnownUnknown: Tried to import TileStache.Goodies.VecTiles.transform.tags_create_dict, but: No module named StreetNames)
-sudo pip install StreetNames
-
+# dev packages for building
+sudo apt-get install build-essential autoconf libtool pkg-config
+# dev packages for python and dependencies
+sudo apt-get install python-dev libgeos-dev libpq-dev python-pip python-pil libmapnik libmapnik-dev mapnik-utils python-mapnik
 ```
 
+#### Download Tileserver
 
-#### Install TileStache
 ```shell
-# change folder
-cd TileStache/
-# install TileStache
-sudo python setup.py install
-# install the demo python web server Werkzeug
-sudo apt-get install python-werkzeug
-# install the demo slipy map JS lib ModestMaps
-sudo apt-get install python-modestmaps
-# start server with mapzen .cfg file
-./scripts/tilestache-server.py -c ../vector-datasource/tilestache.cfg
-
-# test your configurations
-http://localhost:8080/buildings/16/19293/24641.json
-http://localhost:8080/buildings/16/19293/24641.mvt
+git clone https://github.com/mapzen/tileserver.git
 ```
 
-Check database configuration in vector-datasource/tilestache.cfg if needed, look at each "dbinfo".
+#### Prepare a virtualenv
 
-### 4. SERVING TILES
+```shell
+# Create a virtualenv called 'env'. This can be named anything, and can be in the tileserver directory or anywhere on your system.
+virtualenv env
+source env/bin/activate
+```
 
-To configure TileStache to serve not only dynamic vector tiles but also your static pages, please look for TileStache documentation on how to do so: http://tilestache.org/doc/
+#### Install python dependencies
 
-### 5. KEEPING UP TO DATE
+```shell
+pip install -U -r tileserver/requirements.txt
+python tileserver/setup.py develop
+```
+
+#### Configure
+
+```shell
+cd tileserver
+cp config.yaml.sample config.yaml
+# update configuration as necessary
+edit config.yaml
+```
+
+#### Run
+
+```shell
+python tileserver/__init__.py config.yaml
+```
+
+#### Test urls
+
+* http://localhost:8080/buildings/16/19293/24641.json
+* http://localhost:8080/buildings/16/19293/24641.mvt
+* http://localhost:8080/all/16/19293/24641.json
+
+## Keeping up to date with osm data
 
 OpenStreetMap data is constantly changing, and OpenStreetMap produces [diffs](http://wiki.openstreetmap.org/wiki/Planet.osm/diffs) for consumers to keep up to date. [Mapzen](https://mapzen.com/) uses [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis) and [osm2pgsql](http://wiki.openstreetmap.org/wiki/Osm2pgsql) to pull down the latest changes and apply them.
 
