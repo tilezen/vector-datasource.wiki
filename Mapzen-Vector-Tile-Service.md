@@ -125,6 +125,18 @@ cp config.yaml.sample config.yaml
 edit config.yaml
 ```
 
+#### Load Who's on First neighbourhood data
+
+Finally, neighbourhood data is required to be loaded from [Who's on First](http://whosonfirst.mapzen.com/).
+
+```shell
+wget https://raw.githubusercontent.com/mapzen/tilequeue/master/config.yaml.sample -O tilequeue-config.yaml
+wget https://raw.githubusercontent.com/mapzen/tilequeue/master/logging.conf.sample
+tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
+```
+
+This can be run at any time to re-import new neighbourhood data.
+
 #### Run
 
 ```shell
