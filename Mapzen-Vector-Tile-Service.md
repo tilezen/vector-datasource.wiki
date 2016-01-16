@@ -134,7 +134,7 @@ wget https://s3.amazonaws.com/mapzen-tiles-prod-us-east/data/wof/wof_neighbourho
 pg_restore -d osm -O wof_neighbourhoods.sql
 ```
 
-This will load a snapshot of the neighbourhoods data. You'll get some warnings about the tables already existing. The `wof_neighbourhood` and `wof_neighbourhood_placetype` tables can be dropped prior to eliminate the warnings.
+This will load a snapshot of the neighbourhoods data. You'll get some warnings about the table already existing. The `wof_neighbourhood` table can be dropped prior to eliminate the warnings.
 
 To keep up to date with changes, the following can be run:
 
