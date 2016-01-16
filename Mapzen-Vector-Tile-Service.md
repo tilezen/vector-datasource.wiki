@@ -131,10 +131,10 @@ Finally, neighbourhood data is required to be loaded from [Who's on First](http:
 
 ```shell
 wget https://s3.amazonaws.com/mapzen-tiles-prod-us-east/data/wof/wof_neighbourhoods.pgdump
-pg_restore -d osm -O wof_neighbourhoods.pgdump
+pg_restore --clean --if-exists -d osm -O wof_neighbourhoods.pgdump
 ```
 
-This will load a snapshot of the neighbourhoods data. You'll get some warnings about the table already existing. The `wof_neighbourhood` table can be dropped prior to eliminate the warnings.
+This will load a snapshot of the neighbourhoods data.
 
 To keep up to date with changes, the following can be run:
 
