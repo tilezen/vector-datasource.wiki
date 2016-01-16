@@ -130,7 +130,7 @@ edit config.yaml
 Finally, neighbourhood data is required to be loaded from [Who's on First](http://whosonfirst.mapzen.com/).
 
 ```shell
-wget http://s3.amazonaws.com/mapzen-tiles-prod-us-east-20151113/data/wof/wof_neighbourhoods.sql
+wget https://s3.amazonaws.com/mapzen-tiles-prod-us-east/data/wof/wof_neighbourhoods.sql
 pg_restore -d osm -O wof_neighbourhoods.sql
 ```
 
