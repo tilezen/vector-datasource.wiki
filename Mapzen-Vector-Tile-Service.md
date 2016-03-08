@@ -38,7 +38,7 @@ This repo contains the supplementary data to load and the queries that are issue
 First, create the database. We use the database name 'osm' here, but you can use any, eg 'gis'.
 
 ```shell
-createdb osm
+createdb -E UTF-8 osm
 psql -d osm -c 'CREATE EXTENSION postgis; CREATE EXTENSION hstore;'
 ```
 
