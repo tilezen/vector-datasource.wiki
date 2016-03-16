@@ -150,7 +150,11 @@ tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
 python tileserver/__init__.py config.yaml
 ```
 
-#### Test urls
+#### Tests 
+
+Need to confirm your configuration? A [test suite](https://github.com/mapzen/vector-datasource/blob/master/TESTS.md) is included which can be run against a tile server. 
+
+##### Sample test URLs
 
 * http://localhost:8080/buildings/16/19293/24641.json
 * http://localhost:8080/buildings/16/19293/24641.mvt
