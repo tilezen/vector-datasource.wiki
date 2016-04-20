@@ -116,6 +116,16 @@ python tileserver/setup.py develop
 
 The requirements file contains all python dependencies necessary to run the tile server. This includes the [Mapzen TileStache fork](https://github.com/mapzen/TileStache). TileStache is only used as a library in this context, serving the tiles happens in [tileserver](https://github.com/mapzen/tileserver).
 
+There is a catch, though... 
+
+If you want to run against **development** versions of `TileStache` and `tilequeue`, you'll need to additional manually install them from local checkouts, after installing `tileserver`. 
+
+```shell
+cd TileStache && python setup.py install
+cd ../tilequeue && python setup.py install
+```
+
+
 #### Configure
 
 ```shell
