@@ -127,7 +127,7 @@ cd tilequeue && python setup.py install
 Finally, there's some code in `vector-datasource` as well, which needs to be installed.
 
 ```shell
-cd ../vector-datasource && python setup.py install
+cd ../vector-datasource && python setup.py develop
 ```
 
 #### Configure
