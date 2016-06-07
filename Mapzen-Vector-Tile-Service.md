@@ -33,6 +33,9 @@ git clone https://github.com/mapzen/vector-datasource.git
 
 This repo contains the supplementary data to load and the queries that are issued to the database for each layer.
 
+**WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v0.10.3`, so you'd `git checkout v0.10.3` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v0.6.1 and tilequeue v0.9.0 and TileStache v0.10.1` mentioned in the release notes in the sections below.
+
+
 #### Set up database
 
 First, create the database. We use the database name 'osm' here, but you can use any, eg 'gis'.
