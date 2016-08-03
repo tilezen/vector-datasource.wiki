@@ -54,7 +54,7 @@ wget https://s3.amazonaws.com/metro-extracts.mapzen.com/new-york_new-york.osm.pb
 #### Load pbf data
 
 ```shell
-osm2pgsql -s -C 1024 -S vector-datasource/osm2pgsql.style -k path/to/pbf -d osm -H localhost
+osm2pgsql -s -C 1024 -S vector-datasource/osm2pgsql.style -j path/to/pbf -d osm -H localhost
 ```
 
 You may also need to pass in other options, like -U or -W, to ensure that you connect to the database with a user that has the appropriate permissions. For more details, visit the [osm2pgsql wiki page](http://wiki.openstreetmap.org/wiki/Osm2pgsql) and the postgresql docs for [creating a user](http://www.postgresql.org/docs/current/static/sql-createuser.html). You may need to check your connection permissions too, which can be found in the [pg_hba.conf](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html) file.
@@ -68,12 +68,11 @@ Unzip all vector-datasource/data.*.zip. Then load into the database and run the 
 ```shell
 # Go to data directory
 cd vector-datasource/data
-# Load external data
-./add-external-data.sh -d osm
-# Unzip all zip
-ls *.zip | xargs -n1 unzip
-# Load data from zips
-./shp2pgsql.sh | psql -d osm
+# Download external data
+python bootstrap.py
+make -f Makefile-import-data
+# Import shapefiles into postgis
+./import-shapefiles.sh | psql -d osm
 # Add indexes and any required database updates
 ./perform-sql-updates.sh -d osm
 ```
@@ -82,8 +81,7 @@ Note that you may have to pass in a username/password to these scripts for them 
 
 ```shell
 export PGPASSWORD=bar
-./add-external-data.sh -d osm -U foo
-./shp2pgsql.sh | psql -d osm -U foo
+./import-shapefiles.sh | psql -d osm -U foo
 ./perform-sql-updates.sh -d osm -U foo
 ```
 
