@@ -59,6 +59,8 @@ osm2pgsql -s -C 1024 -S vector-datasource/osm2pgsql.style -k path/to/pbf -d osm 
 
 You may also need to pass in other options, like -U or -W, to ensure that you connect to the database with a user that has the appropriate permissions. For more details, visit the [osm2pgsql wiki page](http://wiki.openstreetmap.org/wiki/Osm2pgsql) and the postgresql docs for [creating a user](http://www.postgresql.org/docs/current/static/sql-createuser.html). You may need to check your connection permissions too, which can be found in the [pg_hba.conf](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html) file.
 
+Note that if you import the planet, the process can take several [days](https://wiki.openstreetmap.org/wiki/Osm2pgsql/benchmarks). Have a look at some [performance tuning docs](https://switch2osm.org/loading-osm-data/) for recommendations.
+
 #### Load additional data and update database
 
 Unzip all vector-datasource/data.*.zip. Then load into the database and run the appropriate scripts.
