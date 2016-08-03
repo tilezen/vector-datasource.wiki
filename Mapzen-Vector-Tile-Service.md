@@ -75,6 +75,8 @@ make -f Makefile-import-data
 ./import-shapefiles.sh | psql -d osm
 # Add indexes and any required database updates
 ./perform-sql-updates.sh -d osm
+# Clean up local shape files
+make -f Makefile-import-data clean
 ```
 
 Note that you may have to pass in a username/password to these scripts for them to connect to the database. Anywhere `-d osm` is specified, you may need to also pass in `-U <username>` and perhaps set a password too. For example, if my username is "foo" and my password is "bar", here's what I would do:
