@@ -19,7 +19,9 @@ Installation Guide
 sudo apt-get install git
 # install postgres / postgis
 sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
-# install osm2pgsql
+# install tilezen fork of osm2pgsql
+sudo apt-add-repository ppa:tilezen
+sudo apt-get update
 sudo apt-get install osm2pgsql
 ```
 
