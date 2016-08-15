@@ -189,8 +189,6 @@ Generally speaking, tile service providers make the trade-off to prefer generati
 
 A lot of factors go into choosing how to support a system that remains up to date. For example, existing infrastructure, tolerance for request latency and stale tiles, expected number of users, and cost can all play roles in coming up with a strategy for remaining current with OpenStreetMap changes.
 
-For a demonstration of how these pieces fit together in Mapzen's infastructure, visit the [vagrant-tiles](https://github.com/mapzen/vagrant-tiles) repository. This sets up a local vagrant image with all components running inside it.
-
 ## Tracking releases
 
 If you are on a particular release and would like to migrate your database to a newer one, you'll want to run the appropriate migrations. Database migrations are required when the database queries & functions that select what map content should be included in tiles change. 
