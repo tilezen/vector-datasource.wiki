@@ -3,7 +3,7 @@ Mapzen Vector Tiles
 
 See info about the hosted version of this service here:
 
-[Mapzen Vector Tile Service](https://github.com/mapzen/vector-datasource)
+[Mapzen Vector Tile Service](https://github.com/tilezen/vector-datasource)
 
 Installation Guide
 ------------------
