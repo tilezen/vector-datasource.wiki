@@ -29,31 +29,31 @@ sudo apt-get install osm2pgsql
 
 #### Download mapzen/vector-datasource:
 
+This repo contains the supplementary data to load and the queries that are issued to the database for each layer.
+
 ```shell
 git clone https://github.com/mapzen/vector-datasource.git
 ```
-
-This repo contains the supplementary data to load and the queries that are issued to the database for each layer.
 
 **WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v0.10.3`, so you'd `git checkout v0.10.3` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v0.6.1 and tilequeue v0.9.0 and TileStache v0.10.1` mentioned in the release notes in the sections below.
 
 
 #### Set up database
 
-First, create the database. We use the database name 'osm' here, but you can use any, eg 'gis'.
+First, create the database. We use the database name 'osm' here, but you can use any, e.g. 'gis'.
 
 ```shell
 createdb -E UTF-8 -T template0 osm
 psql -d osm -c 'CREATE EXTENSION postgis; CREATE EXTENSION hstore;'
 ```
 
-Next, download the osm source data. You can use any pbf, but we use a Mapzen metro extract here to get started.
+Next, download the OpenStreetMap source data. You can use any PBF, but we use a Mapzen metro extract here to get started.
 
 ```shell
 wget https://s3.amazonaws.com/metro-extracts.mapzen.com/new-york_new-york.osm.pbf
 ```
 
-#### Load pbf data
+#### Load PBF data
 
 ```shell
 osm2pgsql -s -C 1024 -S vector-datasource/osm2pgsql.style -j path/to/pbf -d osm -H localhost
@@ -65,13 +65,14 @@ Note that if you import the planet, the process can take several [days](https://
 
 #### Load additional data and update database
 
-Unzip all vector-datasource/data.*.zip. Then load into the database and run the appropriate scripts.
+The `vector-datasource/data` directory contains scripts to load additional data and update the database to match our expected schema.
 
 ```shell
 # Go to data directory
 cd vector-datasource/data
-# Download external data
+# Build the Makefiles that we'll use in the next steps
 python bootstrap.py
+# Download external data
 make -f Makefile-import-data
 # Import shapefiles into postgis
 ./import-shapefiles.sh | psql -d osm
@@ -114,27 +115,26 @@ virtualenv env
 source env/bin/activate
 ```
 
-#### Install python dependencies
+#### Install Python dependencies
+
+Install dependencies for tileserver
 
 ```shell
 pip install -U -r tileserver/requirements.txt
 python tileserver/setup.py develop
 ```
 
-The requirements file contains all python dependencies necessary to run the tile server. This includes the [tilequeue](https://github.com/mapzen/tilequeue) library.
-
-There is a catch, though... 
-
-If you want to run against a **development** version of `tilequeue`, you'll need to additional manually install them from local checkouts, after installing `tileserver`. 
+Install tilequeue in development mode
 
 ```shell
-cd tilequeue && python setup.py install
+git clone git@github.com:tilezen/tilequeue.git
+python tilequeue/setup.py develop
 ```
 
 Finally, there's some code in `vector-datasource` as well, which needs to be installed.
 
 ```shell
-cd ../vector-datasource && python setup.py develop
+python vector-datasource/setup.py develop
 ```
 
 #### Configure
@@ -152,12 +152,12 @@ Finally, neighbourhood data is required to be loaded from [Who's on First](http:
 
 ```shell
 wget https://s3.amazonaws.com/mapzen-tiles-prod-us-east/data/wof/wof_neighbourhoods.pgdump
-pg_restore --clean --if-exists -d osm -O wof_neighbourhoods.pgdump
+pg_restore --clean -d osm -O wof_neighbourhoods.pgdump
 ```
 
 This will load a snapshot of the neighbourhoods data.
 
-To keep up to date with changes, the following can be run:
+You should periodically update the Who's On First neighbourhoods data by running the following:
 
 ```shell
 wget https://raw.githubusercontent.com/mapzen/tilequeue/master/config.yaml.sample -O tilequeue-config.yaml
