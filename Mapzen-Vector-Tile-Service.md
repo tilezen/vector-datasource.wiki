@@ -171,6 +171,10 @@ tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
 python tileserver/__init__.py config.yaml
 ```
 
+#### Contribute!
+
+You're ready to help us improve the Tilezen project! Please read our [CONTRIBUTING.md](https://github.com/tilezen/vector-datasource/blob/master/CONTRIBUTING.md) document to understand how to contribute code.
+
 #### Tests 
 
 Need to confirm your configuration? A [test suite](https://github.com/mapzen/vector-datasource/blob/master/TESTS.md) is included which can be run against a tile server. 
