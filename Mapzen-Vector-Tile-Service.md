@@ -121,20 +121,20 @@ Install dependencies for tileserver
 
 ```shell
 pip install -U -r tileserver/requirements.txt
-python tileserver/setup.py develop
+(cd tileserver && python setup.py develop)
 ```
 
 Install tilequeue in development mode
 
 ```shell
 git clone git@github.com:tilezen/tilequeue.git
-python tilequeue/setup.py develop
+(cd tilequeue && python setup.py develop)
 ```
 
 Finally, there's some code in `vector-datasource` as well, which needs to be installed.
 
 ```shell
-python vector-datasource/setup.py develop
+(cd vector-datasource && python setup.py develop)
 ```
 
 #### Configure
