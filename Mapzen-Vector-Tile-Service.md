@@ -19,6 +19,8 @@ Installation Guide
 sudo apt-get install git
 # install postgres / postgis
 sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
+# Install jinja2
+sudo apt-get install python-jinja2
 # install tilezen fork of osm2pgsql
 sudo apt-add-repository ppa:tilezen
 sudo apt-get update
