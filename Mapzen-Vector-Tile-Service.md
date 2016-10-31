@@ -67,7 +67,11 @@ Note that if you import the planet, the process can take several [days](https://
 
 #### Load additional data and update database
 
-The `vector-datasource/data` directory contains scripts to load additional data and update the database to match our expected schema.
+The `vector-datasource/data` directory contains scripts to load additional data and update the database to match our expected schema. 
+
+* Additional land & water data comes from [openstreetmapdata](http://www.openstreetmapdata.com) and is under the same [ODbL](http://opendatacommons.org/licenses/odbl/1-0/) as the primary OpenStreetMap data.
+* Low-zoom data from [naturalearthdata.com](http://www.naturalearthdata.com/) is under [public domain](http://www.naturalearthdata.com/about/terms-of-use/).
+
 
 ```shell
 # Go to data directory
