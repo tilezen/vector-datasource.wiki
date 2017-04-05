@@ -36,9 +36,12 @@ This repo contains the supplementary data to load and the queries that are issue
 
 ```shell
 git clone https://github.com/mapzen/vector-datasource.git
+cd vector-datasource
+# now checkout the latest tagged release (see warning below), for example:
+# git checkout v1.2.0
 ```
 
-**WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v0.10.3`, so you'd `git checkout v0.10.3` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v0.6.1 and tilequeue v0.9.0 and TileStache v0.10.1` mentioned in the release notes in the sections below.
+**WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v1.2.0`, so you'd `git checkout v1.2.0` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v1.4.0 and tilequeue v1.6.0 and mapbox-vector-tile v1.2.0` mentioned in the release notes in the sections below.
 
 
 #### Set up database
@@ -75,8 +78,8 @@ The `vector-datasource/data` directory contains scripts to load additional data 
 
 
 ```shell
-# Go to data directory
-cd vector-datasource/data
+# Go to data directory, assumes you already changed directories into vector-datasource (above)
+cd data
 # Build the Makefiles that we'll use in the next steps
 python bootstrap.py
 # Download external data
@@ -129,6 +132,8 @@ Install dependencies for tileserver
 ```shell
 pip install -U -r tileserver/requirements.txt
 (cd tileserver && python setup.py develop)
+# optionally checkout the latest tagged release instead (see warning above), for example:
+# git checkout v1.4.0
 ```
 
 Install tilequeue in development mode
@@ -136,6 +141,8 @@ Install tilequeue in development mode
 ```shell
 git clone git@github.com:tilezen/tilequeue.git
 (cd tilequeue && python setup.py develop)
+# optionally checkout the latest tagged release instead (see warning above), for example:
+# git checkout v1.6.0
 ```
 
 Finally, there's some code in `vector-datasource` as well, which needs to be installed.
