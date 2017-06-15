@@ -17,7 +17,7 @@ Installation Guide
 
 ```shell
 # install misc tools
-sudo apt-get install git
+sudo apt-get install git unzip python-yaml
 # install postgres / postgis
 sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.3-postgis-2.1
 # Install jinja2
