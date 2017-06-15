@@ -38,10 +38,10 @@ This repo contains the supplementary data to load and the queries that are issue
 git clone https://github.com/mapzen/vector-datasource.git
 cd vector-datasource
 # now checkout the latest tagged release (see warning below), for example:
-# git checkout v1.2.0
+# git checkout v1.4.0
 ```
 
-**WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v1.2.0`, so you'd `git checkout v1.2.0` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v1.4.0 and tilequeue v1.6.0 and mapbox-vector-tile v1.2.0` mentioned in the release notes in the sections below.
+**WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v1.4.0`, so you'd `git checkout v1.4.0` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v2.1.0 and tilequeue v1.8.0 and mapbox-vector-tile v1.2.0` mentioned in the release notes in the sections below.
 
 
 #### Set up database
@@ -140,16 +140,16 @@ Install dependencies for tileserver
 pip install -U -r tileserver/requirements.txt
 (cd tileserver && python setup.py develop)
 # optionally checkout the latest tagged release instead (see warning above), for example:
-# git checkout v1.4.0
+# git checkout v2.1.0
 ```
 
 Install tilequeue in development mode
 
 ```shell
-git clone git@github.com:tilezen/tilequeue.git
+git clone https://github.com/tilezen/tilequeue.git
 (cd tilequeue && python setup.py develop)
 # optionally checkout the latest tagged release instead (see warning above), for example:
-# git checkout v1.6.0
+# git checkout v1.8.0
 ```
 
 Finally, there's some code in `vector-datasource` as well, which needs to be installed.
