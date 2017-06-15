@@ -46,6 +46,13 @@ cd vector-datasource
 
 #### Set up database
 
+If you are setting up PostgreSQL for a single-user install, you may want to create a new database user (i.e: `whoami`). You can skip this next step if you already have your database roles established.
+
+```
+sudo -u postgres psql
+CREATE USER [your username] SUPERUSER PASSWORD 'your password here';
+```
+
 First, create the database. We use the database name 'osm' here, but you can use any, e.g. 'gis'.
 
 ```shell
