@@ -8,9 +8,6 @@ See info about the hosted version of this service here:
 Installation Guide
 ------------------
 
-- **Tested under Ubuntu 14.04.**
-- _We've had reports that Ubuntu 16 has issues._
-
 ### 1. Install
 
 #### Install dependencies
