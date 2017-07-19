@@ -16,7 +16,7 @@ Installation Guide
 # install misc tools
 sudo apt-get install git unzip python-yaml
 # install postgres / postgis
-sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.6-postgis-2.3
+sudo apt-get install postgresql postgresql-contrib postgis postgresql-9.5-postgis-2.2
 # Install jinja2
 sudo apt-get install python-jinja2
 # install tilezen fork of osm2pgsql
