@@ -114,7 +114,7 @@ export PGPASSWORD=bar
 # dev packages for building
 sudo apt-get install build-essential autoconf libtool pkg-config
 # dev packages for python and dependencies
-sudo apt-get install python-dev python-virtualenv libgeos-dev libpq-dev python-pip python-pil libmapnik2.2 libmapnik-dev mapnik-utils python-mapnik
+sudo apt-get install python-dev python-virtualenv libgeos-dev libpq-dev python-pip python-pil libxml2-dev libxslt-dev
 ```
 
 #### Download Tileserver
