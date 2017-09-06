@@ -124,10 +124,10 @@ git clone https://github.com/mapzen/tileserver.git
 ```
 
 #### Prepare a virtualenv
-
+At the moment, only `Python 2.7.x` [is supported](https://github.com/tilezen/tileserver/issues/49), so make sure you have a Python 2.7 version installed 
 ```shell
 # Create a virtualenv called 'env'. This can be named anything, and can be in the tileserver directory or anywhere on your system.
-virtualenv env
+virtualenv env --python python2.7
 source env/bin/activate
 ```
 
