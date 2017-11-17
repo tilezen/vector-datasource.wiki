@@ -25,7 +25,7 @@ sudo apt-get update
 sudo apt-get install osm2pgsql
 ```
 
-#### NOTE: postgresql 9.5+ is required
+#### NOTE: PostgreSQL 9.5+ is required for some `jsonb` functions
 
 ### 2. Load data
 
