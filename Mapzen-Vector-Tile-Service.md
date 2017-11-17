@@ -68,8 +68,10 @@ wget https://s3.amazonaws.com/metro-extracts.mapzen.com/new-york_new-york.osm.pb
 #### Load PBF data
 
 ```shell
-osm2pgsql -s -C 1024 -S vector-datasource/osm2pgsql.style -j path/to/pbf -d osm -H localhost
+osm2pgsql --slim --hstore-all -C 1024 -S vector-datasource/osm2pgsql.style -d osm path/to/osm.pbf
 ```
+
+Vector-datasource uses the slim tables, so ``--slim`` is required and the ``--drop`` option cannot be used.
 
 You may also need to pass in other options, like -U or -W, to ensure that you connect to the database with a user that has the appropriate permissions. For more details, visit the [osm2pgsql wiki page](http://wiki.openstreetmap.org/wiki/Osm2pgsql) and the postgresql docs for [creating a user](http://www.postgresql.org/docs/current/static/sql-createuser.html). You may need to check your connection permissions too, which can be found in the [pg_hba.conf](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html) file.
 
