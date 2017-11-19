@@ -27,7 +27,18 @@ sudo apt-get install osm2pgsql
 
 #### NOTE: PostgreSQL 9.5+ is required for some `jsonb` functions
 
-### 2. Load data
+
+
+### 2. Install vector-datasource
+
+#### Install dependencies
+
+```shell
+# dev packages for building
+sudo apt-get install build-essential autoconf libtool pkg-config
+# dev packages for python and dependencies
+sudo apt-get install python-dev python-virtualenv libgeos-dev libpq-dev python-pip python-pil libxml2-dev libxslt-dev
+```
 
 #### Download mapzen/vector-datasource:
 
@@ -42,6 +53,24 @@ cd vector-datasource
 
 **WARNING:** If you are standing up your own instance of the Tilezen stack (rather than doing development), it's best practice to checkout the [latest tagged release](https://github.com/mapzen/vector-datasource/releases) rather than running off `master`. At the time of this writing that is `v1.4.0`, so you'd `git checkout v1.4.0` to be on the same code base as the production Mapzen Vector Tile service. Similarly, you'd need to pin yourself against the related project's versions, e.g.: `Requires: tileserver v2.1.0 and tilequeue v1.8.0 and mapbox-vector-tile v1.2.0` mentioned in the release notes in the sections below.
 
+#### Setup a virtualenv
+There are numerous ways to deploy python packages. virtualenv is used here, but other methods should work
+
+At the moment, only `Python 2.7.x` [is supported](https://github.com/tilezen/tileserver/issues/49), so make sure you have a Python 2.7 version installed 
+```shell
+# Create a virtualenv called 'env'. This can be named anything, and can be in the tileserver directory or anywhere on your system.
+virtualenv env --python python2.7
+source env/bin/activate
+```
+
+#### Install tileserver and tilequeue
+
+```shell
+pip install -U -r requirements.txt
+python setup.py develop
+```
+
+### 3. Load data
 
 #### Set up database
 
@@ -68,7 +97,7 @@ wget https://s3.amazonaws.com/metro-extracts.mapzen.com/new-york_new-york.osm.pb
 #### Load PBF data
 
 ```shell
-osm2pgsql --slim --hstore-all -C 1024 -S vector-datasource/osm2pgsql.style -d osm path/to/osm.pbf
+osm2pgsql --slim --hstore-all -C 1024 -S osm2pgsql.style -d osm path/to/osm.pbf
 ```
 
 Vector-datasource uses the slim tables, so ``--slim`` is required and the ``--drop`` option cannot be used.
@@ -93,7 +122,7 @@ python bootstrap.py
 # Download external data
 make -f Makefile-import-data
 # Import shapefiles into postgis
-./import-shapefiles.sh | psql -d osm
+./import-shapefiles.sh | psql -Xq -d osm
 # Add indexes and any required database updates
 ./perform-sql-updates.sh -d osm
 # Clean up local shape files
@@ -108,56 +137,7 @@ export PGPASSWORD=bar
 ./perform-sql-updates.sh -d osm -U foo
 ```
 
-### 3. Serve vector tiles
-
-#### Install dependencies
-
-```shell
-# dev packages for building
-sudo apt-get install build-essential autoconf libtool pkg-config
-# dev packages for python and dependencies
-sudo apt-get install python-dev python-virtualenv libgeos-dev libpq-dev python-pip python-pil libxml2-dev libxslt-dev
-```
-
-#### Download Tileserver
-
-```shell
-git clone https://github.com/mapzen/tileserver.git
-```
-
-#### Prepare a virtualenv
-At the moment, only `Python 2.7.x` [is supported](https://github.com/tilezen/tileserver/issues/49), so make sure you have a Python 2.7 version installed 
-```shell
-# Create a virtualenv called 'env'. This can be named anything, and can be in the tileserver directory or anywhere on your system.
-virtualenv env --python python2.7
-source env/bin/activate
-```
-
-#### Install Python dependencies
-
-Install dependencies for tileserver
-
-```shell
-pip install -U -r tileserver/requirements.txt
-(cd tileserver && python setup.py develop)
-# optionally checkout the latest tagged release instead (see warning above), for example:
-# git checkout v2.1.0
-```
-
-Install tilequeue in development mode
-
-```shell
-git clone https://github.com/tilezen/tilequeue.git
-(cd tilequeue && python setup.py develop)
-# optionally checkout the latest tagged release instead (see warning above), for example:
-# git checkout v1.8.0
-```
-
-Finally, there's some code in `vector-datasource` as well, which needs to be installed.
-
-```shell
-(cd vector-datasource && python setup.py develop)
-```
+### 4. Serve vector tiles
 
 #### Configure
 
