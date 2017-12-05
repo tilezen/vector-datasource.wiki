@@ -104,7 +104,7 @@ Vector-datasource uses the slim tables, so ``--slim`` is required and the ``--dr
 
 You may also need to pass in other options, like -U or -W, to ensure that you connect to the database with a user that has the appropriate permissions. For more details, visit the [osm2pgsql wiki page](http://wiki.openstreetmap.org/wiki/Osm2pgsql) and the postgresql docs for [creating a user](http://www.postgresql.org/docs/current/static/sql-createuser.html). You may need to check your connection permissions too, which can be found in the [pg_hba.conf](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html) file.
 
-**Note** that if you import the planet, the process can take several [days](https://wiki.openstreetmap.org/wiki/Osm2pgsql/benchmarks), and can consume over 1TB (2TB is preferred cause need more space to prepare the database) of disk space at the time of writing. The OSM planet gets bigger every week, so it might be necessary to do a few trial runs to find out what it takes today. Have a look at some [performance tuning docs](https://switch2osm.org/loading-osm-data/) for recommendations.
+**Note** that if you import the planet, the process can take several [days](https://wiki.openstreetmap.org/wiki/Osm2pgsql/benchmarks), and can consume over 1TB (2TB is preferred cause need more space to prepare the database) of disk space at the time of writing. The OSM planet gets bigger every week, so it might be necessary to do a few trial runs to find out what it takes today. Have a look at some our own [performance tuning docs](https://github.com/tilezen/vector-datasource/blob/master/PERFORMANCE.md) or those from [Switch2OSM.org](https://switch2osm.org/loading-osm-data/) for recommendations.
 
 #### Load additional data and update database
 
