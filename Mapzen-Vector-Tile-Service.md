@@ -153,7 +153,7 @@ edit config.yaml
 Finally, neighbourhood data is required to be loaded from [Who's on First](http://whosonfirst.mapzen.com/).
 
 ```shell
-wget https://s3.amazonaws.com/mapzen-tiles-assets/wof/wof-neighbourhoods.pgdump
+wget https://s3.amazonaws.com/nextzen-tile-assets/wof/wof-neighbourhoods.pgdump
 pg_restore --clean -d osm -O wof-neighbourhoods.pgdump
 ```
 
