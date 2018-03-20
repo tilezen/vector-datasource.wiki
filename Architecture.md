@@ -22,13 +22,13 @@ NOTE: Additional logic would route requests based on custom vector tile layers o
 
 [[img/diff-processing.png]]
 
-`osm2pgql` applies [OpenStreetMap planet file diffs](https://wiki.openstreetmap.org/wiki/Planet.osm/diffs) to the database, and it would generate a tile expiry list. [`tilequeue`](https://github.com/tilezen/tilequeue) (`tilequeue intersect` command) would read this list, and the tiles that were in the TOI (tiles of interest list) would get enqueued onto Amazon's [SQS](https://aws.amazon.com/sqs/) for processing. A number of instances running `tilequeue process` would read tiles from SQS, generate them and store them onto Amazon's [S3](https://aws.amazon.com/s3/). 
+[`osm2pgql`](https://wiki.openstreetmap.org/wiki/Osm2pgsql) applies [OpenStreetMap planet file diffs](https://wiki.openstreetmap.org/wiki/Planet.osm/diffs) to the database, and it would generate a tile expiry list. [`tilequeue`](https://github.com/tilezen/tilequeue) (`tilequeue intersect` command) would read this list, and the tiles that were in the TOI (tiles of interest list) would get enqueued onto Amazon's [SQS](https://aws.amazon.com/sqs/) for processing. A number of instances running `tilequeue process` would read tiles from SQS, generate them and store them onto Amazon's [S3](https://aws.amazon.com/s3/). 
 
 ### Tile Gardening
 
 [[img/toi-gardening.png]]
 
-To manage the TOI (tiles of interest list), a "gardener" process (`tilequeue prune-tiles-of-interest` command), would run periodically (say daily) to add and remove tiles from the TOI based on a rolling window of requests (usually 2 months average service usage). New tiles would get enqueued for processing by tilequeue, and tiles to be removed would get deleted from S3.
+To manage the TOI (tiles of interest list), a "gardener" process (`tilequeue prune-tiles-of-interest` command and [config](https://github.com/tilezen/tilequeue/blob/v2.0.7/config.yaml.sample#L246-L296)), would run periodically (say daily) to add and remove tiles from the TOI based on a rolling window of requests (usually 2 months average service usage). New tiles would get enqueued for processing by tilequeue, and tiles to be removed would get deleted from S3.
 
 ### Cache settings by zoom range
 
