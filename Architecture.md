@@ -34,7 +34,7 @@ To manage the TOI (tiles of interest list), a "gardener" process (`tilequeue pru
 
 ### Cache settings by zoom range
 
-Low zoom tile content doesn't change much so keep it around longer, and prefer to update "max zoom" 15 and 16 tiles at a faster cadence to create a virtuous cycle of edit in OSM.org, go-live in vector tiles, review, and iterate. Zoom 17+ are excessive but popular for generic low-value uses so keep them around longest in cache.
+When tiles are syndicated with a content delivery network (CDN) custom cache settings can be configured by zoom range to optimize cache hit rates and lower origin costs. Since low zoom tile content doesn't change much the following example keep it around longer, and prefers to update "max zoom" 15 and 16 tiles at a faster cadence to create a virtuous cycle of edit in OSM.org, go-live in vector tiles, review, and iterate. Zoom 17+ are excessive but popular for generic low-value uses so keep them around longest in cache.
 
 ```
   ttls:
