@@ -14,7 +14,7 @@ Key Workflows
 
 [[img/request-flow.png]]
 
-Requests are satisfied by first trying a cache, then if the tile is pre-generated on S3, and finally it is rendered on-demand if necessary. The [`fastly`](https://www.fastly.com/) content distribution network would run this logic in custom [VCL](https://docs.fastly.com/guides/vcl/) logic, and the [`tapalactl`](https://github.com/tilezen/tapalcatl) service would return a 404 if the tile didn't exist, which would signal to `fastly` that the request should be directed to [`tileserver`](https://github.com/tilezen/tileserver) to generate the tile on-demand.
+Requests are satisfied by first trying a cache, then if the tile is pre-generated on S3, and finally it is rendered on-demand if necessary. The [`fastly`](https://www.fastly.com/) content distribution network would run this logic in custom [VCL](https://docs.fastly.com/guides/vcl/) code, and the [`tapalactl`](https://github.com/tilezen/tapalcatl) service would return a 404 if the tile didn't exist, which would signal to `fastly` that the request should be directed to [`tileserver`](https://github.com/tilezen/tileserver) to generate the tile on-demand.
 
 NOTE: Additional VCL logic would route requests based on custom vector tile layers or terrain tiles. The newer [tapalcatl-py](https://github.com/tilezen/tapalcatl) enables "serverless" but doesn't yet support all the original's features.
 
