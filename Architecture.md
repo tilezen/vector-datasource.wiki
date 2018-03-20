@@ -1,4 +1,4 @@
-High Level Architecture
+High Level Tilezen Architecture
 =======================
 
 This is a description of the Tilezen architecture as it was running at Mapzen in production. Of note is that this is meant to capture the various systems as they were running before rawr tiles and global builds.
