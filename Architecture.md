@@ -27,3 +27,35 @@ Requests are satisfied by first trying a cache, then if the tile is pre-generate
 [[img/toi-gardening.png]]
 
 To manage the TOI, a "gardener" process (`tilequeue prune-tiles-of-interest` command), would run periodically to add and remove tiles from the TOI based on a rolling window of requests (usually 2 months average service usage). New tiles would get enqueued for processing, and tiles to be removed would get deleted from s3.
+
+### Cache settings by zoom range
+
+Low zoom tile content doesn't change much so keep it around longer, and prefer to update "max zoom" 15 and 16 tiles at a faster cadence to create a virtuous cycle of edit in OSM.org, go-live in vector tiles, review, and iterate. Zoom 17+ are excessive but popular for generic low-value uses so keep them around longest in cache.
+
+```
+  ttls:
+    "0-10":
+      ttl: 12h
+      max-age: 43200
+      grace: 13h
+    "11-12":
+      ttl: 8h
+      max-age: 43200
+      grace: 9h
+    "13-14":
+      ttl: 4h
+      max-age: 43200
+      grace: 5h
+    "15-16":
+      ttl: 2h
+      max-age: 43200
+      grace: 3h
+    "17-20":
+      ttl: 1w
+      max-age: 604800
+      grace: 2w
+    default:
+      ttl: 4h
+      max-age: 43200
+      grace: 5h
+```
