@@ -22,7 +22,9 @@ NOTE: Additional logic would route requests based on custom vector tile layers o
 
 [[img/diff-processing.png]]
 
-[`osm2pgql`](https://wiki.openstreetmap.org/wiki/Osm2pgsql) applies [OpenStreetMap planet file diffs](https://wiki.openstreetmap.org/wiki/Planet.osm/diffs) to the database, and it would generate a tile expiry list. [`tilequeue`](https://github.com/tilezen/tilequeue) (`tilequeue intersect` command) would read this list, and the tiles that were in the TOI (tiles of interest list) would get enqueued onto Amazon's [SQS](https://aws.amazon.com/sqs/) for processing. A number of instances running `tilequeue process` would read tiles from SQS, generate them and store them onto Amazon's [S3](https://aws.amazon.com/s3/). 
+[`osm2pgql`](https://wiki.openstreetmap.org/wiki/Osm2pgsql) applies [OpenStreetMap planet file diffs](https://wiki.openstreetmap.org/wiki/Planet.osm/diffs) to the database, and it would generate a tile expiry list. [`tilequeue`](https://github.com/tilezen/tilequeue) (`tilequeue intersect` command) would read this list, and the tiles that were in the TOI (tiles of interest list) would get enqueued onto Amazon's [SQS](https://aws.amazon.com/sqs/) for processing. A number of instances running `tilequeue process` would read tiles from SQS, generate them and store them onto Amazon's [S3](https://aws.amazon.com/s3/).
+
+NOTE: For initial tilequeue seed runs the process is essentially the same as diff processing but with an initial TOI set. The [sample config](https://github.com/tilezen/tilequeue/blob/v2.0.7/config.yaml.sample#L62-L114) has more details. A high level recommendation is all zoom 0-10 tiles because that's just a million tiles, and then bounding boxes based on countries (say all USA from zoom 10 to zoom 14) or metro extracts (say San Francisco Bay Area all the way down to zoom 16). Mapbox also published a list of top [50k most popular tiles](https://github.com/tilezen/tilequeue/blob/v2.0.7/config.yaml.sample#L85-L90).
 
 ### Tile Gardening
 
