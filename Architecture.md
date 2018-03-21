@@ -75,3 +75,11 @@ When tiles are syndicated with a content delivery network (CDN) custom cache set
       max-age: 43200
       grace: 5h
 ```
+
+Instance Types
+--------------
+
+* applying diffs and tilequeue intersect: r.xlarge
+* tilequeue process: ~12 c.xlarge instances (and additional autoscaling based on load)
+* tileserver: ~3 r.large instances (and additional autoscaling based on load/latency)
+* rds instances: 5 r.2xlarge instances (1 master and 4 replicas, master and 1 replica for tileserver, and 3 replicas for tilequeue process)
