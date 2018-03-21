@@ -1,5 +1,5 @@
 High Level Tilezen Architecture
-=======================
+===============================
 
 This is a description of the Tilezen architecture as it was running at Mapzen in production. Of note is that this is meant to capture the various systems as they were running before rawr tiles and global builds.
 
@@ -25,6 +25,18 @@ NOTE: Additional VCL logic would route requests based on custom vector tile laye
 [`osm2pgql`](https://wiki.openstreetmap.org/wiki/Osm2pgsql) applies [OpenStreetMap planet file diffs](https://wiki.openstreetmap.org/wiki/Planet.osm/diffs) to the database, and it would generate a tile expiry list. [`tilequeue`](https://github.com/tilezen/tilequeue) (`tilequeue intersect` command) would read this list, and the tiles that were in the TOI (tiles of interest list) would get enqueued onto Amazon's [SQS](https://aws.amazon.com/sqs/) for processing. A number of instances running `tilequeue process` would read tiles from SQS, generate them and store them onto Amazon's [S3](https://aws.amazon.com/s3/).
 
 NOTE: For initial tilequeue seed runs the process is essentially the same as diff processing but with an initial TOI set. The [sample config](https://github.com/tilezen/tilequeue/blob/v2.0.7/config.yaml.sample#L62-L114) has more details. A high level recommendation is all zoom 0-10 tiles because that's just a million tiles, and then bounding boxes based on countries (say all USA from zoom 10 to zoom 14) or metro extracts (say San Francisco Bay Area all the way down to zoom 16). Mapbox also published a list of top [50k most popular tiles](https://github.com/tilezen/tilequeue/blob/v2.0.7/config.yaml.sample#L85-L90).
+
+#### Initial seed run
+
+Initially, there is no toi or pre-generated tiles. Although things can be started off this way, it's typically prudent to "seed" the toi with an initial state and pre-generate those. The `tilequeue seed` command provides that. There is configuration in the tilequeue sample config with some common scenarios and our recommendations. These can all be added with a single seed run, and are:
+
+* all of z0-10
+* the metro extract cities from z11-15
+* a list of the top 50k requested tiles from Mapbox
+
+There is also support for adding custom bounding boxes.
+
+*NOTE*: seed runs typically take on the order of days to complete (assuming several million tiles are enqueued).
 
 ### Tile Gardening
 
