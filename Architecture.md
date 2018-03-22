@@ -82,4 +82,5 @@ Instance Types
 * applying diffs and tilequeue intersect: r.xlarge
 * tilequeue process: ~12 c.xlarge instances (and additional autoscaling based on load)
 * tileserver: ~3 r.large instances (and additional autoscaling based on load/latency)
+* tapalcatl: ~6 m.large instances (and additional autoscaling based on load/latency). These also existed in other regions.
 * rds instances: 5 r.2xlarge instances (1 master and 4 replicas, master and 1 replica for tileserver, and 3 replicas for tilequeue process)
