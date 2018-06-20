@@ -187,11 +187,17 @@ tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
 python tileserver/__init__.py config.yaml
 ```
 
-#### Contribute!
+### 5. Global build
+
+Need to build tiles for the whole world? There's a new way to do that:
+
+- https://github.com/tilezen/tileops/blob/master/README.md
+
+### Contribute!
 
 You're ready to help us improve the Tilezen project! Please read our [CONTRIBUTING.md](https://github.com/tilezen/vector-datasource/blob/master/CONTRIBUTING.md) document to understand how to contribute code.
 
-#### Tests 
+### Tests 
 
 Need to confirm your configuration? A [test suite](https://github.com/mapzen/vector-datasource/blob/master/TESTS.md) is included which can be run against a tile server. 
 
