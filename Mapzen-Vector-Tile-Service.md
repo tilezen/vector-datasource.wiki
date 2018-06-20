@@ -192,6 +192,7 @@ python tileserver/__init__.py config.yaml
 Need to build tiles for the whole world? There's a new way to do that:
 
 - https://github.com/tilezen/tileops/blob/master/README.md
+- https://github.com/tilezen/vector-datasource/issues/1537 for tips
 
 ### Contribute!
 
