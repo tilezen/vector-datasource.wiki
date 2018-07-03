@@ -153,6 +153,9 @@ This can take a very long time to download all the individual pieces! To speed u
 
 ### 4. Serve vector tiles
 
+- Use **tileserver** for serving single tiles with Postgres.
+- Use **tilequeue** for caching a local region with Postgres... and with RAWR tiles to cache the whole world.
+
 #### Configure
 
 ```shell
@@ -189,10 +192,11 @@ python tileserver/__init__.py config.yaml
 
 ### 5. Global build
 
-Need to build tiles for the whole world? There's a new way to do that:
+Need to build tiles for the whole world? There's a new way to do that using **tilequeue** and RAWR tiles instead of Postgres:
 
 - https://github.com/tilezen/tileops/blob/master/README.md
 - https://github.com/tilezen/vector-datasource/issues/1537 for tips
+- https://github.com/tilezen/raw_tiles/issues/25 for more tips
 
 ### Contribute!
 
