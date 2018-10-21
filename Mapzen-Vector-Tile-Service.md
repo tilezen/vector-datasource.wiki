@@ -186,8 +186,10 @@ tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
 
 #### Run
 
+Run tileserver using gunicorn with with number of workers as cpu cores:
+
 ```shell
-python tileserver/__init__.py config.yaml
+gunicorn -w 4 "tileserver:wsgi_server('config.yaml')"
 ```
 
 ### 5. Global build
