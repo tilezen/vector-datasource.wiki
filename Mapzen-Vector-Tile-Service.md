@@ -186,10 +186,21 @@ tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
 
 #### Run
 
-Run tileserver using gunicorn with with number of workers as cpu cores:
+The tile server can be run in one of two ways:
+
+* Directly, as a single-threaded Python process. This is better if you want to debug or step through code, but will not be able to use all the cores of your computer.
+* As a WSGI application through a multi-threaded (or multi-process) WSGI server such as `gunicorn`. This is better if you want to make best use of your computer by handling requests concurrently. However, it can complicate debugging or stepping through code.
+
+To run tileserver using `gunicorn`, we recommend using the same number of workers as CPU cores (the `-w` argument, here for example 4):
 
 ```shell
 gunicorn -w 4 "tileserver:wsgi_server('config.yaml')"
+```
+
+To run tileserver stand-alone for debugging:
+
+```shell
+python tileserver/__init__.py
 ```
 
 ### 5. Global build
