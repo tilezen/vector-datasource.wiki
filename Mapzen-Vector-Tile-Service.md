@@ -169,6 +169,14 @@ edit config.yaml
 
 Finally, neighbourhood data is required to be loaded from [Who's on First](http://whosonfirst.mapzen.com/).
 
+There are two ways of doing this; the newer way, recommended for any version of vector-datasource >= 1.8.0 (and pre-release versions of `master` after 2019-04-16), is to load the `wof_snapshot.sql` file distributed along with the assets `shapefiles.tar.gz` that we downloaded in a previous step. If you have a `data/wof_snapshot.sql`, then you should try this first:
+
+```shell
+psql -d osm -f data/wof_snapshot.sql
+```
+
+If you are running an older version of vector-datasource, try using the older `pgdump` of WOF data. Note that this data is _very_ old (from August 2017?) and we'd strongly recommend using a more recent version of vector-datasource and the method above, if you can.
+
 ```shell
 wget https://s3.amazonaws.com/nextzen-tile-assets/wof/wof-neighbourhoods.pgdump
 pg_restore --clean -d osm -O wof-neighbourhoods.pgdump
@@ -176,7 +184,7 @@ pg_restore --clean -d osm -O wof-neighbourhoods.pgdump
 
 This will load a snapshot of the neighbourhoods data.
 
-You should periodically update the Who's On First neighbourhoods data by running the following:
+You can periodically update the Who's On First neighbourhoods data by running the following:
 
 ```shell
 wget https://raw.githubusercontent.com/mapzen/tilequeue/master/config.yaml.sample -O tilequeue-config.yaml
