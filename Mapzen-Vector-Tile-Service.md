@@ -192,7 +192,7 @@ wget https://raw.githubusercontent.com/mapzen/tilequeue/master/logging.conf.samp
 tilequeue wof-process-neighbourhoods --config tilequeue-config.yaml
 ```
 
-#### Contours data
+#### Load contours data
 
 Load contours data for contours layer:
 
@@ -200,7 +200,6 @@ Load contours data for contours layer:
 wget https://www.dropbox.com/s/xh4gjdox9lgmxzh/contours.zip?dl=1
 unzip contours.zip?dl=1
 psql -d osm -f contours.sql
-rm contours.sql
 ```
 
 #### Run
